@@ -15,7 +15,7 @@ async function getAll(req, res) {
                 },
                 {
                     model: Genre,
-                    as: "genres",
+                    as: "genre",
                     attributes: ["id", "nama"],
                     through: {
                         attributes: []
@@ -36,7 +36,7 @@ async function create(req, res) {
     try {
         const {
             judul,
-            deskripsi,
+            sinopsis,
             tahun_terbit,
             penulis_id,
             genre_ids
@@ -51,19 +51,19 @@ async function create(req, res) {
 
         const komik = await Komik.create({
             judul,
-            deskripsi,
+            sinopsis,
             tahun_terbit,
             penulis_id
         });
 
         if (genre_ids && genre_ids.length > 0) {
-            const genres = await Genre.findAll({
+            const genre = await Genre.findAll({
                 where: {
                     id: genre_ids
                 }
             });
 
-            await komik.setGenres(genres);
+            await komik.setGenre(genre);
         }
 
         const result = await Komik.findByPk(komik.id, {
@@ -75,7 +75,7 @@ async function create(req, res) {
                 },
                 {
                     model: Genre,
-                    as: "genres",
+                    as: "genre",
                     attributes: ["id", "nama"],
                     through: {
                         attributes: []
@@ -122,13 +122,13 @@ async function update(req, res) {
         });
 
         if (genre_ids) {
-            const genres = await Genre.findAll({
+            const genre = await Genre.findAll({
                 where: {
                     id: genre_ids
                 }
             });
 
-            await komik.setGenres(genres);
+            await komik.setGenre(genre);
         }
 
         const result = await Komik.findByPk(id, {
@@ -140,7 +140,7 @@ async function update(req, res) {
                 },
                 {
                     model: Genre,
-                    as: "genres",
+                    as: "genre",
                     attributes: ["id", "nama"],
                     through: {
                         attributes: []
