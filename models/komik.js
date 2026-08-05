@@ -17,7 +17,7 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.INTEGER,
             allowNull: false
         },
-        penulis_Id: {
+        penulis_id: {
             type: DataTypes.INTEGER,
             allowNull: false
         }
@@ -25,16 +25,16 @@ module.exports = (sequelize, DataTypes) => {
         tableName: "komik",
         timestamps: true
     });
-    
+
     Komik.associate = (models) => {
         Komik.belongsTo(models.Penulis, {
-            foreignKey: "penulis_Id",
+            foreignKey: "penulis_id",
             as: "penulis"
         });
         Komik.belongsToMany(models.Genre, {
             through: "komik_Genre",
-            foreignKey: "komik_Id",
-            otherKey: "genre_Id",
+            foreignKey: "komik_id",
+            otherKey: "genre_id",
             as: "genre"
         });
     };
