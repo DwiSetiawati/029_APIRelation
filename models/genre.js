@@ -18,4 +18,17 @@ module.exports = (sequelize, DataTypes) => {
         tableName: "genre",
         timestamps: true
     });
+
+    Genre.associate = (models) => {
+
+        Genre.belongsToMany(models.Komik, {
+            through: "komik_Genre",
+            foreignKey: "genre_Id",
+            otherKey: "komik_Id",
+            as: "komik"
+        });
+
+    };
+
+    return Genre;
 };
